@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | HealthCare Services</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav id="navbar">
+        <a href="index.html" class="logo">
+            <img src="healthcare akka.jpeg" alt="HealthCare Logo" class="logo-img">
+            HealthCare
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="service.html">Services</a>
+            <a href="index.html#team">Our Team</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="medical.html" class="cta-button">Get Recommendations</a>
+        </div>
+    </nav>
+
+    <div style="padding-top: 100px;">
+        <section>
+            <div class="card glass" style="max-width: 900px; margin: 0 auto; padding: 4rem;">
+                <h1 style="text-align: center; margin-bottom: 2rem;">About Our Medical Recommendation System</h1>
+                <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
+                    Our Medical Recommendation System leverages cutting-edge AI technology to assist patients and
+                    healthcare
+                    providers in making informed decisions. By analyzing symptoms, medical history, and other relevant
+                    data,
+                    our system provides personalized health recommendations to improve patient outcomes and streamline
+                    healthcare processes.
+                </p>
+                <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
+                    Designed with user privacy and security in mind, we ensure that all patient data is handled with the
+                    utmost confidentiality. Our system is continually updated to incorporate the latest medical research
+                    and
+                    advancements, ensuring reliable and accurate recommendations.
+                </p>
+                <p style="font-size: 1.1rem; margin-bottom: 2rem;">
+                    Whether you are a patient looking for guidance or a healthcare provider seeking support, our Medical
+                    Recommendation System is here to help you every step of the way.
+                </p>
+                <div style="text-align: center;">
+                    <a href="#" id="learnMoreButton" class="cta-button"
+                        style="padding: 0.8rem 2.5rem; display: inline-block;">Learn More</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal -->
+    <div id="learnMoreModal"
+        style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 2000; align-items: center; justify-content: center; padding: 1rem;">
+        <div class="card" style="max-width: 500px; width: 100%; position: relative; animation: fadeInUp 0.4s ease-out;">
+            <h2 style="margin-bottom: 1.5rem;">The Technology Behind HealthCare</h2>
+            <p style="margin-bottom: 1rem; color: var(--text-muted);">
+                Our system incorporates advanced algorithms and the latest in medical research to deliver highly
+                accurate and personalized recommendations. By bridging the gap between patients and healthcare
+                providers, we aim to revolutionize the healthcare industry.
+            </p>
+            <p style="margin-bottom: 2rem; color: var(--text-muted);">
+                We use secure, encrypted data tunnels to ensure your information remains between you and your healthcare
+                professional.
+            </p>
+            <button id="closeModalButton" class="cta-button"
+                style="width: 100%; border: none; cursor: pointer;">Close</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 HealthCare Services. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const learnMoreButton = document.getElementById('learnMoreButton');
+        const learnMoreModal = document.getElementById('learnMoreModal');
+        const closeModalButton = document.getElementById('closeModalButton');
+        const nav = document.getElementById('navbar');
+
+        learnMoreButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            learnMoreModal.style.display = 'flex';
+        });
+
+        closeModalButton.addEventListener('click', () => {
+            learnMoreModal.style.display = 'none';
+        });
+
+        // Close on outside click
+        window.onclick = (event) => {
+            if (event.target == learnMoreModal) {
+                learnMoreModal.style.display = 'none';
+            }
+        }
+
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>

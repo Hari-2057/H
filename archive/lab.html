@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Recommendations | HealthCare Services</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .test-card {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #f1f5f9;
+        }
+
+        .test-card h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .test-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #f0fdf4;
+            color: #059669;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+    </style>
+</head>
+
+<body>
+    <nav id="navbar">
+        <a href="index.html" class="logo">
+            <img src="healthcare akka.jpeg" alt="HealthCare Logo" class="logo-img">
+            HealthCare
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="service.html">Services</a>
+            <a href="index.html#team">Our Team</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="medical.html" class="cta-button">Get Recommendations</a>
+        </div>
+    </nav>
+
+    <div style="padding-top: 100px;">
+        <section>
+            <div class="section-title">
+                <h1>Lab Recommendation System</h1>
+                <p>Precise recommendations for essential diagnostic tests tailored to your health profile.</p>
+            </div>
+
+            <div class="grid">
+                <div class="card test-card">
+                    <span class="test-tag">Essential</span>
+                    <h3>Complete Blood Count (CBC)</h3>
+                    <p>Evaluates your overall health by measuring red blood cells, white blood cells, hemoglobin, and
+                        platelets.</p>
+                </div>
+
+                <div class="card test-card">
+                    <span class="test-tag">Metabolic</span>
+                    <h3>Blood Sugar Test</h3>
+                    <p>Measures glucose levels in your blood to diagnose diabetes or monitor its management.</p>
+                </div>
+
+                <div class="card test-card">
+                    <span class="test-tag">Organ Function</span>
+                    <h3>Liver Function Test (LFT)</h3>
+                    <p>Assesses the health of your liver by measuring enzymes, proteins, and substances in your blood.
+                    </p>
+                </div>
+
+                <div class="card test-card">
+                    <span class="test-tag">Organ Function</span>
+                    <h3>Kidney Function Test</h3>
+                    <p>Determines how well your kidneys are working by checking levels of urea, creatinine, and other
+                        substances.</p>
+                </div>
+
+                <div class="card test-card">
+                    <span class="test-tag">Hormonal</span>
+                    <h3>Thyroid Function Test</h3>
+                    <p>Measures levels of thyroid hormones (T3, T4, and TSH) to diagnose thyroid disorders.</p>
+                </div>
+
+                <div class="card test-card">
+                    <span class="test-tag">Cardio</span>
+                    <h3>Lipid Profile</h3>
+                    <p>Analyzes cholesterol and triglycerides levels to assess heart disease risk.</p>
+                </div>
+
+                <div class="card test-card">
+                    <span class="test-tag">Nutrition</span>
+                    <h3>Vitamin D Test</h3>
+                    <p>Checks your Vitamin D levels, which are essential for bone health and immune function.</p>
+                </div>
+
+                <div class="card test-card">
+                    <span class="test-tag">Diagnostic</span>
+                    <h3>Urine Analysis</h3>
+                    <p>Detects abnormalities in your urine that may indicate infections, kidney disease, or other
+                        conditions.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 HealthCare Services. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const nav = document.getElementById('navbar');
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>

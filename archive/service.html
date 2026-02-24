@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | HealthCare Services</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .service-card {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card h2 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <nav id="navbar">
+        <a href="index.html" class="logo">
+            <img src="healthcare akka.jpeg" alt="HealthCare Logo" class="logo-img">
+            HealthCare
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="service.html">Services</a>
+            <a href="index.html#team">Our Team</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="medical.html" class="cta-button">Get Recommendations</a>
+        </div>
+    </nav>
+
+    <div style="padding-top: 100px;">
+        <section>
+            <div class="section-title">
+                <h1>Comprehensive Health Solutions</h1>
+                <p>We offer a range of AI-powered services to help you manage your health effectively.</p>
+            </div>
+
+            <div class="grid">
+                <div class="card glass service-card">
+                    <div>
+                        <span class="service-icon">💊</span>
+                        <h2>Symptom Analysis</h2>
+                        <p>Advanced AI algorithms analyze symptoms to provide tailored medical advice and suggest
+                            possible treatments.</p>
+                    </div>
+                </div>
+
+                <div class="card glass service-card">
+                    <div>
+                        <span class="service-icon">📋</span>
+                        <h2>Health Reports</h2>
+                        <p>Generate comprehensive health reports based on medical history, lifestyle, and diagnostic
+                            tests.</p>
+                    </div>
+                </div>
+
+                <div class="card glass service-card">
+                    <div>
+                        <span class="service-icon">🧪</span>
+                        <h2>Lab Test Recommendations</h2>
+                        <p>Get suggestions for necessary lab tests based on symptoms and past medical history.</p>
+                    </div>
+                    <a href="lab.html">View Available Tests &rarr;</a>
+                </div>
+
+                <div class="card glass service-card">
+                    <div>
+                        <span class="service-icon">🔒</span>
+                        <h2>Data Privacy</h2>
+                        <p>Your health data is encrypted and protected with the highest standards of security and
+                            privacy.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 HealthCare Services. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const nav = document.getElementById('navbar');
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>
