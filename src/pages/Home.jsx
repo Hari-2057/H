@@ -98,7 +98,7 @@ const Home = () => {
                     <p style={{ marginBottom: '50px', fontSize: '1.1rem', color: 'var(--text-muted)' }}>Dedicated professionals working together for your health.</p>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'center', gap: '32px', flexWrap: 'wrap' }}>
-                    {['Ashmitha', 'Hari Preeth'].map((name) => (
+                    {['Ashmita'].map((name) => (
                         <motion.div
                             key={name}
                             whileHover={{ y: -10 }}
