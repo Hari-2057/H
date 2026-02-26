@@ -2,127 +2,159 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, ShieldCheck, Zap, BrainCircuit, Mail, Phone, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const Home = () => {
+    const { t } = useTranslation();
+
     return (
         <div className="container">
             {/* Hero Section */}
-            <section className="hero" style={{ height: 'auto', minHeight: '80vh', borderRadius: '40px', overflow: 'hidden' }}>
+            <section className="hero">
                 <div className="hero-content">
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
+                        transition={{ duration: 0.8, ease: 'easeOut' }}
                     >
-                        <span style={{
+                        <span className="animate-float" style={{
                             background: 'rgba(16, 185, 129, 0.2)',
-                            color: '#10b981',
-                            padding: '10px 24px',
-                            borderRadius: '99px',
-                            fontSize: '0.9rem',
+                            backdropFilter: 'blur(8px)',
+                            color: 'var(--accent-light)',
+                            padding: '12px 28px',
+                            borderRadius: 'var(--radius-full)',
+                            fontSize: '0.85rem',
                             fontWeight: '800',
-                            marginBottom: '24px',
+                            marginBottom: '32px',
                             display: 'inline-block',
                             textTransform: 'uppercase',
-                            letterSpacing: '0.1em'
+                            letterSpacing: '0.15em',
+                            border: '1px solid rgba(16, 185, 129, 0.3)',
+                            boxShadow: '0 0 20px rgba(16, 185, 129, 0.1)'
                         }}>
-                            Next-Gen Medical Intelligence
+                            {t('home.missionBadge')}
                         </span>
-                        <h1>
-                            Advanced Healthcare <br />
+                        <h1 style={{ color: 'white', textShadow: '0 10px 30px rgba(0,0,0,0.5)' }}>
+                            {t('home.heroTitle').split(' ').slice(0, 2).join(' ')} <br />
                             <span style={{
-                                background: 'linear-gradient(90deg, #10b981, #60a5fa)',
+                                background: 'linear-gradient(135deg, var(--accent-light), #fff)',
                                 WebkitBackgroundClip: 'text',
-                                WebkitTextFillColor: 'transparent'
+                                WebkitTextFillColor: 'transparent',
+                                backgroundClip: 'text',
+                                filter: 'drop-shadow(0 0 10px rgba(16, 185, 129, 0.3))'
                             }}>
-                                Powered by AI
+                                {t('home.heroTitle').split(' ').slice(2).join(' ')}
                             </span>
                         </h1>
-                        <p>
-                            Experience the future of personal medicine. Our AI-driven platform provides instant medical analysis and tailored health recommendations.
+                        <p style={{ color: 'rgba(255,255,255,0.8)', textShadow: '0 2px 4px rgba(0,0,0,0.3)' }}>
+                            {t('home.heroSubtitle')}
                         </p>
-                        <div className="flex justify-center gap-4">
-                            <Link to="/analysis" className="btn-primary" style={{ padding: '1rem 2.5rem' }}>
-                                Start AI Analysis <ArrowRight size={20} />
+                        <div style={{ display: 'flex', justifyContent: 'center', gap: '20px', flexWrap: 'wrap' }}>
+                            <Link to="/analysis" className="btn-primary pulse-primary">
+                                {t('home.getStarted')} <ArrowRight size={20} />
                             </Link>
-                            <Link to="/about" className="glass" style={{ padding: '1rem 2.5rem', borderRadius: '99px', fontWeight: '700', color: 'var(--primary)' }}>
-                                Learn More
+                            <Link to="/about" className="glass" style={{
+                                padding: '1.2rem 3rem',
+                                borderRadius: 'var(--radius-full)',
+                                fontWeight: '700',
+                                color: 'white',
+                                border: '1px solid rgba(255,255,255,0.2)',
+                                textDecoration: 'none',
+                                display: 'flex',
+                                alignItems: 'center',
+                                background: 'rgba(255,255,255,0.1)'
+                            }}>
+                                {t('home.learnMore')}
                             </Link>
                         </div>
                     </motion.div>
                 </div>
             </section>
 
-            {/* Features Grid */}
-            <section style={{ padding: '80px 0' }}>
+            {/* Services Preview Section */}
+            <section style={{ padding: '100px 0' }}>
+                <div className="section-title" style={{ textAlign: 'center', marginBottom: '60px' }}>
+                    <h2 style={{ fontSize: '3rem' }}>{t('services.title')}</h2>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '1.2rem' }}>{t('services.subtitle')}</p>
+                </div>
                 <div className="grid-3">
                     <motion.div
-                        whileHover={{ scale: 1.02 }}
-                        className="card"
+                        whileHover={{ y: -12 }}
+                        className="card glass"
                     >
-                        <div style={{ color: '#10b981', marginBottom: '20px' }}>
-                            <Zap size={40} />
+                        <div style={{ color: 'var(--accent)', marginBottom: '24px' }}>
+                            <Zap size={48} strokeWidth={1.5} />
                         </div>
-                        <h3 style={{ marginBottom: '12px' }}>Instant Results</h3>
-                        <p>Get immediate medical insights based on your symptoms using our advanced neural engine.</p>
+                        <h3 style={{ marginBottom: '16px', fontSize: '1.5rem' }}>{t('home.premiumTitle')}</h3>
+                        <p style={{ color: 'var(--text-muted)', marginBottom: '24px' }}>{t('home.heroSubtitle').split('.')[0]}.</p>
+                        <Link to="/analysis" style={{ color: 'var(--accent)', fontWeight: '800', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            {t('home.getStarted')} <ArrowRight size={18} />
+                        </Link>
                     </motion.div>
 
                     <motion.div
-                        whileHover={{ scale: 1.02 }}
-                        className="card"
+                        whileHover={{ y: -12 }}
+                        className="card glass"
                     >
-                        <div style={{ color: '#10b981', marginBottom: '20px' }}>
-                            <ShieldCheck size={40} />
+                        <div style={{ color: 'var(--secondary)', marginBottom: '24px' }}>
+                            <ShieldCheck size={48} strokeWidth={1.5} />
                         </div>
-                        <h3 style={{ marginBottom: '12px' }}>Privacy First</h3>
-                        <p>Your health data is encrypted and remains under your control at all times.</p>
+                        <h3 style={{ marginBottom: '16px', fontSize: '1.5rem' }}>{t('home.secureLabTests')}</h3>
+                        <p style={{ color: 'var(--text-muted)', marginBottom: '24px' }}>{t('home.secureLabTestsDesc')}</p>
+                        <Link to="/lab-tests" style={{ color: 'var(--accent)', fontWeight: '800', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            {t('services.viewMore')} <ArrowRight size={18} />
+                        </Link>
                     </motion.div>
 
                     <motion.div
-                        whileHover={{ scale: 1.02 }}
-                        className="card"
+                        whileHover={{ y: -12 }}
+                        className="card glass"
                     >
-                        <div style={{ color: '#10b981', marginBottom: '20px' }}>
-                            <BrainCircuit size={40} />
+                        <div style={{ color: 'var(--accent-dark)', marginBottom: '24px' }}>
+                            <BrainCircuit size={48} strokeWidth={1.5} />
                         </div>
-                        <h3 style={{ marginBottom: '12px' }}>Expert Logic</h3>
-                        <p>Our algorithms are trained on extensive medical databases to ensure high accuracy.</p>
+                        <h3 style={{ marginBottom: '16px', fontSize: '1.5rem' }}>{t('home.expertLogic')}</h3>
+                        <p style={{ color: 'var(--text-muted)', marginBottom: '24px' }}>{t('home.expertLogicDesc')}</p>
+                        <Link to="/consultation" style={{ color: 'var(--accent)', fontWeight: '800', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            {t('home.learnMore')} <ArrowRight size={18} />
+                        </Link>
                     </motion.div>
                 </div>
             </section>
 
             {/* Team Section */}
-            <section id="team" style={{ padding: '100px 0', textAlign: 'center' }}>
+            <section id="team" style={{ padding: '120px 0', textAlign: 'center' }}>
                 <div className="section-title">
-                    <h2 style={{ marginBottom: '16px', fontSize: '2.5rem' }}>Meet Our Team</h2>
-                    <p style={{ marginBottom: '50px', fontSize: '1.1rem', color: 'var(--text-muted)' }}>Dedicated professionals working together for your health.</p>
+                    <h2>{t('home.teamTitle')}</h2>
+                    <p style={{ maxWidth: '600px', margin: '0 auto 60px', fontSize: '1.2rem', color: 'var(--text-muted)' }}>{t('home.teamSubtitle')}</p>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'center', gap: '32px', flexWrap: 'wrap' }}>
-                    {['Ashmita'].map((name) => (
+                    {['Hari Preeth'].map((name) => (
                         <motion.div
                             key={name}
-                            whileHover={{ y: -10 }}
+                            whileHover={{ y: -12 }}
                             className="card"
-                            style={{ padding: '40px', minWidth: '300px' }}
+                            style={{ padding: '60px 40px', minWidth: '340px' }}
                         >
-                            <div style={{ width: '80px', height: '80px', background: 'var(--background)', borderRadius: '100px', margin: '0 auto 20px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                <span style={{ fontSize: '2rem' }}>👤</span>
+                            <div style={{ width: '100px', height: '100px', background: 'var(--background-alt)', borderRadius: '32px', margin: '0 auto 28px', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.05)' }}>
+                                <span style={{ fontSize: '2.5rem' }}>👤</span>
                             </div>
-                            <h3 style={{ marginBottom: '8px', color: 'var(--primary)' }}>{name}</h3>
-                            <p style={{ fontSize: '1rem', color: 'var(--text-muted)' }}>Project Lead & Developer</p>
+                            <h3 style={{ marginBottom: '12px', fontSize: '1.8rem', color: 'var(--primary)' }}>{name}</h3>
+                            <p style={{ fontSize: '1.1rem', fontWeight: '600', color: 'var(--accent)', marginBottom: '8px' }}>Project Lead & Developer</p>
+                            <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)' }}>Expert in AI & Web Architecture</p>
                         </motion.div>
                     ))}
                 </div>
             </section>
 
             {/* Contact Section */}
-            <section id="contact" style={{ padding: '100px 0', background: '#f8fafc' }}>
+            <section id="contact" style={{ padding: '100px 0', background: 'var(--background)' }}>
                 <div className="container">
                     <div className="grid-3" style={{ gap: '40px' }}>
                         <div style={{ gridColumn: 'span 1' }}>
-                            <h2 style={{ marginBottom: '24px', fontSize: '2.5rem' }}>Contact Us</h2>
+                            <h2 style={{ marginBottom: '24px', fontSize: '2.5rem' }}>{t('home.contactTitle')}</h2>
                             <p style={{ marginBottom: '32px', color: 'var(--text-muted)' }}>
-                                Have questions? We're here to help. Reach out to us through any of these channels.
+                                {t('home.contactSubtitle')}
                             </p>
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
@@ -143,18 +175,18 @@ const Home = () => {
                         <div className="card" style={{ gridColumn: 'span 2', padding: '40px' }}>
                             <form style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
                                 <div style={{ gridColumn: 'span 1' }}>
-                                    <label style={{ display: 'block', marginBottom: '8px', fontWeight: '700' }}>Name</label>
-                                    <input type="text" placeholder="Your Name" style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #e2e8f0' }} />
+                                    <label style={{ display: 'block', marginBottom: '8px', fontWeight: '700' }}>{t('home.formName')}</label>
+                                    <input type="text" placeholder={t('home.formName')} style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #e2e8f0' }} />
                                 </div>
                                 <div style={{ gridColumn: 'span 1' }}>
-                                    <label style={{ display: 'block', marginBottom: '8px', fontWeight: '700' }}>Email</label>
-                                    <input type="email" placeholder="Your Email" style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #e2e8f0' }} />
+                                    <label style={{ display: 'block', marginBottom: '8px', fontWeight: '700' }}>{t('home.formEmail')}</label>
+                                    <input type="email" placeholder={t('home.formEmail')} style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #e2e8f0' }} />
                                 </div>
                                 <div style={{ gridColumn: 'span 2' }}>
-                                    <label style={{ display: 'block', marginBottom: '8px', fontWeight: '700' }}>Message</label>
-                                    <textarea placeholder="Your Message" rows="5" style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #e2e8f0' }}></textarea>
+                                    <label style={{ display: 'block', marginBottom: '8px', fontWeight: '700' }}>{t('home.formMessage')}</label>
+                                    <textarea placeholder={t('home.formMessage')} rows="5" style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #e2e8f0' }}></textarea>
                                 </div>
-                                <button type="button" className="btn-primary" style={{ gridColumn: 'span 2', justifyContent: 'center' }}>Send Message</button>
+                                <button type="button" className="btn-primary" style={{ gridColumn: 'span 2', justifyContent: 'center' }}>{t('home.formSubmit')}</button>
                             </form>
                         </div>
                     </div>

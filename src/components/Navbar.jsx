@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Globe } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [langMenuOpen, setLangMenuOpen] = useState(false);
     const location = useLocation();
+    const { t, i18n } = useTranslation();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -17,10 +20,27 @@ const Navbar = () => {
     }, []);
 
     const navLinks = [
-        { name: 'Home', path: '/' },
-        { name: 'About', path: '/about' },
-        { name: 'Services', path: '/services' },
-        { name: 'Lab Tests', path: '/lab-tests' },
+        { name: t('nav.home'), path: '/' },
+        { name: t('nav.about'), path: '/about' },
+        { name: t('nav.services'), path: '/services' },
+        { name: t('nav.labTests'), path: '/lab-tests' },
+    ];
+
+    const changeLanguage = (lng) => {
+        i18n.changeLanguage(lng);
+        setLangMenuOpen(false);
+    };
+
+    const languages = [
+        { code: 'en', label: 'English' },
+        { code: 'te', label: 'తెలుగు' },
+        { code: 'ta', label: 'தமிழ்' },
+        { code: 'hi', label: 'हिन्दी' },
+        { code: 'kn', label: 'ಕನ್ನಡ' },
+        { code: 'ml', label: 'മലയാളം' },
+        { code: 'mr', label: 'मराठी' },
+        { code: 'es', label: 'Español' },
+        { code: 'fr', label: 'Français' }
     ];
 
     return (
@@ -33,7 +53,7 @@ const Navbar = () => {
                         alt="HealthCare Logo"
                         className="logo-img"
                     />
-                    <span className="text-2xl font-extrabold tracking-tight text-slate-900 font-['Outfit']">
+                    <span className="text-2xl font-extrabold tracking-tight font-['Outfit']" style={{ color: 'var(--primary)' }}>
                         Health<span className="text-emerald-500">Care</span>
                     </span>
                 </Link>
@@ -49,12 +69,69 @@ const Navbar = () => {
                             {link.name}
                         </Link>
                     ))}
+
+                    {/* Language Switcher */}
+                    <div style={{ position: 'relative' }}>
+                        <button
+                            onClick={() => setLangMenuOpen(!langMenuOpen)}
+                            className="nav-item"
+                            style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', background: 'none', border: 'none' }}
+                        >
+                            <Globe size={18} /> {languages.find(l => l.code === i18n.language)?.label || 'English'}
+                        </button>
+                        <AnimatePresence>
+                            {langMenuOpen && (
+                                <motion.div
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: 10 }}
+                                    style={{
+                                        position: 'absolute',
+                                        top: '100%',
+                                        right: 0,
+                                        background: 'var(--background-alt)',
+                                        boxShadow: 'var(--shadow-xl)',
+                                        borderRadius: '12px',
+                                        padding: '8px',
+                                        minWidth: '150px',
+                                        zIndex: 1000,
+                                        border: '1px solid var(--glass-border)',
+                                        backdropFilter: 'blur(20px)'
+                                    }}
+                                >
+                                    {languages.map(lang => (
+                                        <button
+                                            key={lang.code}
+                                            onClick={() => changeLanguage(lang.code)}
+                                            style={{
+                                                display: 'block',
+                                                width: '100%',
+                                                padding: '10px 16px',
+                                                textAlign: 'left',
+                                                border: 'none',
+                                                background: i18n.language === lang.code ? 'var(--accent)' : 'transparent',
+                                                borderRadius: '8px',
+                                                cursor: 'pointer',
+                                                fontSize: '0.9rem',
+                                                color: i18n.language === lang.code ? 'white' : 'var(--text-main)',
+                                                fontWeight: i18n.language === lang.code ? '700' : '500',
+                                                transition: 'all 0.2s ease'
+                                            }}
+                                        >
+                                            {lang.label}
+                                        </button>
+                                    ))}
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                    </div>
+
                     <Link
                         to="/analysis"
                         className="btn-primary"
                         style={{ padding: '0.6rem 1.5rem', fontSize: '0.85rem' }}
                     >
-                        Get Analysis
+                        {t('nav.analysis')}
                     </Link>
                 </div>
 
@@ -79,13 +156,14 @@ const Navbar = () => {
                             top: '100%',
                             left: 0,
                             width: '100%',
-                            background: 'white',
+                            background: 'var(--background-alt)',
                             padding: '24px',
-                            boxShadow: '0 10px 30px rgba(0,0,0,0.1)',
+                            boxShadow: 'var(--shadow-xl)',
                             zIndex: 999,
                             display: 'flex',
                             flexDirection: 'column',
-                            gap: '16px'
+                            gap: '16px',
+                            borderTop: '1px solid var(--glass-border)'
                         }}
                     >
                         {navLinks.map((link) => (

@@ -7,6 +7,10 @@ import About from './pages/About';
 import Services from './pages/Services';
 import LabTests from './pages/LabTests';
 import MedicalAnalysis from './pages/MedicalAnalysis';
+import Consultation from './pages/Consultation';
+import Emergency from './pages/Emergency';
+import Security from './pages/Security';
+import Vaccination from './pages/Vaccination';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -29,6 +33,10 @@ function App() {
             <Route path="/services" element={<Services />} />
             <Route path="/lab-tests" element={<LabTests />} />
             <Route path="/analysis" element={<MedicalAnalysis />} />
+            <Route path="/consultation" element={<Consultation />} />
+            <Route path="/emergency" element={<Emergency />} />
+            <Route path="/security" element={<Security />} />
+            <Route path="/vaccination" element={<Vaccination />} />
           </Routes>
         </main>
         <Footer />

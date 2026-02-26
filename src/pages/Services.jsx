@@ -1,38 +1,44 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Stethoscope, FileText, FlaskConical, Lock, ChevronRight } from 'lucide-react';
+import { Stethoscope, FileText, FlaskConical, Lock, ChevronRight, Activity, ShieldCheck, Thermometer } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const Services = () => {
+    const { t } = useTranslation();
+
     const services = [
         {
             icon: <Stethoscope size={32} />,
-            title: "Symptom Analysis",
-            desc: "Advanced AI algorithms analyze symptoms to provide tailored medical advice and suggest possible treatments."
+            title: t('services.expertConsultation'),
+            desc: t('services.expertConsultationDesc'),
+            link: "/analysis"
         },
         {
-            icon: <FileText size={32} />,
-            title: "Health Reports",
-            desc: "Generate comprehensive health reports based on medical history, lifestyle, and diagnostic tests."
+            icon: <ShieldCheck size={32} />,
+            title: t('services.emergencySupport'),
+            desc: t('services.emergencySupportDesc'),
+            link: "/emergency"
         },
         {
-            icon: <FlaskConical size={32} />,
-            title: "Lab Test Recommendations",
-            desc: "Get suggestions for necessary lab tests based on symptoms and past medical history.",
-            link: "/lab-tests"
+            icon: <Thermometer size={32} />,
+            title: t('services.vaccination'),
+            desc: t('services.vaccinationDesc'),
+            link: "/vaccination"
         },
         {
             icon: <Lock size={32} />,
-            title: "Data Privacy",
-            desc: "Your health data is encrypted and protected with the highest standards of security and privacy."
+            title: t('services.security'),
+            desc: t('services.securityDesc'),
+            link: "/security"
         }
     ];
 
     return (
-        <div className="container" style={{ paddingTop: '50px' }}>
+        <div className="container" style={{ paddingTop: '80px', minHeight: '100vh' }}>
             <div style={{ textAlign: 'center', marginBottom: '80px' }}>
-                <h1 style={{ marginBottom: '20px' }}>Comprehensive Solutions</h1>
-                <p style={{ fontSize: '1.2rem', color: 'var(--text-muted)' }}>Precision healthcare services at your fingertips.</p>
+                <h1 style={{ marginBottom: '20px' }}>{t('services.title')}</h1>
+                <p style={{ fontSize: '1.2rem', color: 'var(--text-muted)' }}>{t('services.subtitle')}</p>
             </div>
 
             <div className="grid-3">
